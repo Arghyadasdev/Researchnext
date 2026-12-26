@@ -489,6 +489,8 @@ function createDb(): DatabaseSync {
   db.exec("PRAGMA busy_timeout = 5000;");
   db.exec(SCHEMA);
   migrateColumns(db);
+  // Always ensure columns exist - run migrations even on existing DB
+  // This is safe because migrateColumns checks if column exists before adding
   return db;
 }
 
